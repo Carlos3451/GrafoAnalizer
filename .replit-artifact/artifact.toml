@@ -1,0 +1,22 @@
+kind = "web"
+previewPath = "/"
+title = "Analizador de Grafos"
+description = "Aplicación educativa Laravel para seleccionar propiedades, construir grafos manuales y analizar sus emparejamientos."
+version = "1.0.0"
+id = "artifacts/analizador-grafos"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25680
+
+[services.development]
+run = "php artisan serve --host=0.0.0.0 --port=$PORT"
+
+[services.production]
+build = [ "composer", "install", "--no-dev", "--optimize-autoloader", "--working-dir=artifacts/analizador-grafos" ]
+run = "php artisan serve --host=0.0.0.0 --port=$PORT"
+
+[services.env]
+PORT = "25680"
